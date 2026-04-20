@@ -1,0 +1,209 @@
+/* ===================================================
+   plan.css — 行程顯示頁專用樣式
+   =================================================== */
+@import url('./style.css');
+
+/* ---------- Trip Header ---------- */
+.plan-header {
+  background: linear-gradient(160deg, var(--clr-surface) 60%, hsl(258 50% 20% / 0.5));
+  border-bottom: 1px solid var(--clr-border);
+  padding: var(--space-xl) 0;
+}
+
+.plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.plan-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.9rem;
+  color: var(--clr-text-sub);
+}
+
+.plan-meta-item .icon { font-size: 1rem; }
+
+/* ---------- Actions Bar ---------- */
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--clr-border);
+  margin-bottom: var(--space-xl);
+}
+
+/* ---------- Day Cards ---------- */
+.days-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.day-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-out);
+}
+.day-card:hover { box-shadow: var(--shadow-lg); }
+
+.day-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: linear-gradient(90deg, hsl(258 80% 65% / 0.15), transparent);
+  border-bottom: 1px solid var(--clr-border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.day-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dim));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  box-shadow: var(--glow-primary);
+}
+
+.day-title { font-weight: 700; font-size: 1rem; flex: 1; }
+.day-date  { font-size: 0.8rem; color: var(--clr-text-sub); }
+
+.day-card-body {
+  padding: var(--space-md) var(--space-lg);
+}
+
+/* ---------- Activity Timeline ---------- */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--clr-primary), var(--clr-accent));
+  border-radius: 1px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: var(--space-sm) 0 var(--space-md);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.45rem;
+  top: 0.75rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--clr-primary);
+  border: 2px solid var(--clr-bg);
+  box-shadow: 0 0 0 2px var(--clr-primary);
+}
+
+.timeline-time {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--clr-accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.15rem;
+}
+
+.timeline-name { font-weight: 600; font-size: 0.95rem; margin-bottom: var(--space-xs); }
+.timeline-desc { font-size: 0.875rem; color: var(--clr-text-sub); line-height: 1.55; }
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+/* ---------- Map Panel ---------- */
+#map-panel {
+  position: sticky;
+  top: 5rem;
+  height: calc(100vh - 7rem);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  background: var(--clr-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-text-muted);
+}
+
+#map-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Layout: Two Column ---------- */
+.plan-layout {
+  display: grid;
+  grid-template-columns: 1fr 38%;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (max-width: 64rem) {
+  .plan-layout { grid-template-columns: 1fr; }
+  #map-panel { position: static; height: 22rem; }
+}
+
+/* ---------- Weather Widget ---------- */
+.weather-widget {
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.weather-icon { font-size: 2.5rem; }
+.weather-info { flex: 1; }
+.weather-temp { font-size: 1.5rem; font-weight: 800; }
+.weather-desc { font-size: 0.85rem; color: var(--clr-text-sub); }
+
+/* ---------- Budget Summary ---------- */
+.budget-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.budget-table th,
+.budget-table td {
+  text-align: left;
+  padding: 0.6rem var(--space-sm);
+  border-bottom: 1px solid var(--clr-border);
+}
+.budget-table th { color: var(--clr-text-sub); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.budget-table tr:last-child td { border-bottom: none; font-weight: 700; }
+.amount { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- PDF-safe overrides ---------- */
+@media print {
+  .site-header, .actions-bar, #map-panel { display: none !important; }
+  body { background: #fff; color: #111; }
+  .day-card { break-inside: avoid; border: 1px solid #ddd; }
+}

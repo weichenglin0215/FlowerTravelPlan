@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FlowerTravelPlan — 智慧旅遊規劃平台，輸入目的地與日期，讓 AI 自動生成完整行程，整合地圖、機票與住宿資訊。" />
+  <title>FlowerTravelPlan — AI 智慧旅遊規劃</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+
+  <!-- ========= HEADER ========= -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/" id="header-logo" aria-label="FlowerTravelPlan 首頁">
+        <span class="logo-icon" aria-hidden="true">✈</span>
+        FlowerTravelPlan
+      </a>
+      <nav aria-label="主選單">
+        <a class="btn btn-outline" href="#form-section" id="nav-start">開始規劃</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========= HERO ========= -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container" style="position:relative;z-index:1;">
+      <span class="hero-badge" aria-hidden="true">✦ Powered by Gemini AI</span>
+      <h1 class="hero-title" id="hero-heading">
+        你的智慧旅行<br />規劃助手
+      </h1>
+      <p class="hero-desc">
+        輸入目的地、日期與人數，AI 在數秒內生成完整旅程計畫，
+        整合地圖導航、即時天氣、機票比價與 PDF 行程表。
+      </p>
+      <div class="flex center gap-md">
+        <a class="btn btn-primary" href="#form-section" id="hero-cta">
+          <span aria-hidden="true">🗺</span> 立即開始
+        </a>
+        <a class="btn btn-outline" href="#features" id="hero-learn-more">了解功能</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FEATURES ========= -->
+  <section class="section" id="features" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="features-heading">核心功能</h2>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:var(--space-lg);">
+
+        <article class="card" id="feature-ai">
+          <div style="font-size:2rem;margin-bottom:var(--space-md);" aria-hidden="true">🤖</div>
+          <h3 style="margin-bottom:var(--space-sm);">AI 行程生成</h3>
+          <p style="color:var(--clr-text-sub);font-size:.9rem;">Gemini AI 搭配即時網路搜尋，根據你的偏好與季節自動規劃每日行程。</p>
+        </article>
+
+        <article class="card" id="feature-map">
+          <div style="font-size:2rem;margin-bottom:var(--space-md);" aria-hidden="true">🗺️</div>
+          <h3 style="margin-bottom:var(--space-sm);">互動地圖</h3>
+          <p style="color:var(--clr-text-sub);font-size:.9rem;">Google Maps 整合，在地圖上標記所有景點並計算最佳交通路線。</p>
+        </article>
+
+        <article class="card" id="feature-flight">
+          <div style="font-size:2rem;margin-bottom:var(--space-md);" aria-hidden="true">✈️</div>
+          <h3 style="margin-bottom:var(--space-sm);">機票比價</h3>
+          <p style="color:var(--clr-text-sub);font-size:.9rem;">串接 Amadeus API，即時顯示最優惠機票資訊，一鍵跳轉訂票。</p>
+        </article>
+
+        <article class="card" id="feature-weather">
+          <div style="font-size:2rem;margin-bottom:var(--space-md);" aria-hidden="true">⛅</div>
+          <h3 style="margin-bottom:var(--space-sm);">天氣預報</h3>
+          <p style="color:var(--clr-text-sub);font-size:.9rem;">顯示目的地旅遊期間的天氣資訊，讓你提前準備行李與衣著。</p>
+        </article>
+
+        <article class="card" id="feature-pdf">
+          <div style="font-size:2rem;margin-bottom:var(--space-md);" aria-hidden="true">📄</div>
+          <h3 style="margin-bottom:var(--space-sm);">PDF 行程表</h3>
+          <p style="color:var(--clr-text-sub);font-size:.9rem;">一鍵匯出精美 PDF，隨時查閱或分享給同行夥伴。</p>
+        </article>
+
+        <article class="card" id="feature-currency">
+          <div style="font-size:2rem;margin-bottom:var(--space-md);" aria-hidden="true">💱</div>
+          <h3 style="margin-bottom:var(--space-sm);">即時匯率</h3>
+          <p style="color:var(--clr-text-sub);font-size:.9rem;">自動換算旅遊地貨幣，讓你輕鬆掌握預算。</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= INPUT FORM ========= -->
+  <section class="section" id="form-section" aria-labelledby="form-heading">
+    <div class="container">
+      <div class="section-title flex" style="justify-content:space-between; align-items:flex-end;">
+        <h2 id="form-heading" style="margin-bottom:0;">規劃你的旅程</h2>
+        <div class="flex gap-sm">
+          <button type="button" id="btn-export-config" class="btn btn-muted"
+            style="font-size:.75rem; padding:0.4rem 0.8rem;" title="將目前填寫的內容匯出為檔案">📤 匯出設定</button>
+          <button type="button" id="btn-import-config" class="btn btn-muted"
+            style="font-size:.75rem; padding:0.4rem 0.8rem;" title="從檔案匯入旅程內容">📥 匯入設定</button>
+          <input type="file" id="import-file-input" style="display:none;" accept=".json">
+        </div>
+      </div>
+
+      <div class="card" style="max-width:54rem;margin:0 auto;">
+        <form id="trip-form" novalidate aria-label="旅遊規劃輸入表單">
+
+          <!-- Row 1 -->
+          <div class="grid"
+            style="grid-template-columns:1fr 1.5fr 1fr;gap:var(--space-lg);margin-bottom:var(--space-lg);">
+            <div class="form-group">
+              <label for="origin-location">📍 出發地點</label>
+              <input id="origin-location" name="origin_location" class="input" type="text" value="台北市"
+                placeholder="例：台北市、高雄機場" required />
+            </div>
+            <div class="form-group">
+              <label for="destination">🌏 目的地</label>
+              <input id="destination" name="destination" class="input" type="text" placeholder="例：日本東京、法國巴黎"
+                autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="travelers-count">👥 旅行人數</label>
+              <select id="travelers-count" name="travelers_count" class="input" required>
+                <option value="">請選擇</option>
+                <option value="1">1 人（獨旅）</option>
+                <option value="2">2 人（情侶 / 好友）</option>
+                <option value="3">3 人</option>
+                <option value="4">4 人</option>
+                <option value="5">5 人</option>
+                <option value="6">6 人以上</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-bottom:var(--space-lg);">
+            <div class="form-group">
+              <label for="start-date">📅 出發日期</label>
+              <input id="start-date" name="start_date" class="input" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="end-date">📅 回程日期</label>
+              <input id="end-date" name="end_date" class="input" type="date" required />
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-bottom:var(--space-lg);">
+            <div class="form-group">
+              <label for="trip-style">🎭 旅遊風格</label>
+              <select id="trip-style" name="trip_style" class="input">
+                <option value="balanced">均衡（景點＋美食＋文化）</option>
+                <option value="culture">文化深度遊</option>
+                <option value="food">美食饕餮之旅</option>
+                <option value="nature">自然探索</option>
+                <option value="shopping">購物血拼</option>
+                <option value="relax">輕旅行放鬆</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budget-level">💰 預算等級</label>
+              <select id="budget-level" name="budget_level" class="input">
+                <option value="budget">省錢背包客</option>
+                <option value="moderate" selected>中等（一般旅遊）</option>
+                <option value="comfort">舒適（4星飯店）</option>
+                <option value="luxury">奢華（5星）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 4: Free text -->
+          <div class="form-group" style="margin-bottom:var(--space-xl);">
+            <label for="user-input">📝 補充需求（選填）</label>
+            <textarea id="user-input" name="user_input" class="input" rows="3" placeholder="例：希望包含迪士尼、避開人潮、有嬰兒推車需求…"
+              style="resize:vertical;"></textarea>
+          </div>
+
+          <!-- Exchange Rate preview -->
+          <div id="exchange-rate-row" class="flex gap-md"
+            style="margin-bottom:var(--space-lg);align-items:center;display:none;">
+            <span style="font-size:.85rem;color:var(--clr-text-sub);">💱 即時匯率：</span>
+            <span id="exchange-rate-display" style="font-size:.9rem;font-weight:600;color:var(--clr-accent);">—
+              載入中…</span>
+          </div>
+
+          <!-- Error message -->
+          <div id="form-error" role="alert" aria-live="polite"
+            style="display:none;color:var(--clr-danger);font-size:.875rem;margin-bottom:var(--space-md);"></div>
+
+          <!-- Submit -->
+          <div class="flex" style="justify-content:flex-end;gap:var(--space-md);">
+            <button type="button" class="btn" id="generate-local-btn"
+              style="font-size:.875rem;padding:0.75rem 1.5rem;background:hsl(35 90% 50%);color:#fff;border:none;opacity:0.85;"
+              title="使用本機 Ollama Gemma4 生成（不消耗雲端 API 額度）">
+              <span class="btn-text" id="local-btn-text">🖥 本機AI生成(除錯用)</span>
+              <span class="spinner" id="local-btn-spinner"
+                style="display:none;width:1.2rem;height:1.2rem;border-width:2px;"></span>
+            </button>
+            <button type="submit" class="btn btn-primary" id="generate-btn"
+              style="font-size:1rem;padding:0.9rem 2.5rem;">
+              <span class="btn-text">✨ 生成行程</span>
+              <span class="spinner" id="btn-spinner"
+                style="display:none;width:1.2rem;height:1.2rem;border-width:2px;"></span>
+            </button>
+          </div>
+
+          <!-- 成功跳轉按鈕（初始隱藏） -->
+          <div id="success-area"
+            style="display:none;margin-top:var(--space-xl);text-align:center;padding:var(--space-lg);background:hsl(150 80% 95%);border:2px dashed hsl(150 50% 50%);border-radius:var(--radius-lg);">
+            <p style="color:hsl(150 50% 20%);font-weight:600;margin-bottom:var(--space-md);">🎉 行程生成成功！</p>
+            <button type="button" class="btn" id="redirect-btn"
+              style="background:hsl(150 60% 45%);color:#fff;padding:1rem 2rem;font-size:1.1rem;width:100%;box-shadow:var(--shadow-md);">
+              ❤️😀👍 已為您規劃歡樂旅程，請觀看。
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER ========= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 FlowerTravelPlan V0.1.0 &nbsp;|&nbsp; Powered by Gemini AI &amp; Supabase</p>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="./js/supabase.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FlowerTravelPlan — 查看你的 AI 生成旅遊行程，含互動地圖、景點時間表與 PDF 匯出。" />
+  <title>行程顯示 — FlowerTravelPlan</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/plan.css" />
+</head>
+<body>
+
+  <!-- ========= HEADER ========= -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/" id="header-logo" aria-label="返回首頁">
+        <span class="logo-icon" aria-hidden="true">✈</span>
+        FlowerTravelPlan
+      </a>
+      <div class="flex gap-sm">
+        <a class="btn btn-outline" href="/" id="nav-new-trip">新行程</a>
+        <button class="btn btn-primary" id="btn-export-pdf">
+          <span aria-hidden="true">📄</span> 匯出 PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========= PLAN HEADER ========= -->
+  <div class="plan-header" id="plan-header">
+    <div class="container">
+      <div class="flex gap-sm" style="margin-bottom:var(--space-sm);flex-wrap:wrap;">
+        <span class="tag tag-primary" id="trip-style-tag">—</span>
+        <span class="tag tag-accent"  id="trip-budget-tag">—</span>
+      </div>
+      <h1 id="plan-title" style="margin-bottom:var(--space-md);">載入行程中…</h1>
+      <div class="plan-meta" id="plan-meta">
+        <span class="plan-meta-item"><span class="icon">📅</span><span id="meta-dates">—</span></span>
+        <span class="plan-meta-item"><span class="icon">👥</span><span id="meta-travelers">—</span></span>
+        <span class="plan-meta-item"><span class="icon">🌏</span><span id="meta-destination">—</span></span>
+        <span class="plan-meta-item"><span class="icon">⏱</span><span id="meta-duration">—</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= MAIN CONTENT ========= -->
+  <main class="container section">
+
+    <!-- Actions -->
+    <div class="actions-bar" role="toolbar" aria-label="行程操作">
+      <button class="btn btn-outline" id="btn-regenerate">
+        <span aria-hidden="true">🔄</span> 重新生成
+      </button>
+      <button class="btn btn-outline" id="btn-share">
+        <span aria-hidden="true">🔗</span> 分享連結
+      </button>
+      <button class="btn btn-outline" id="btn-toggle-map">
+        <span aria-hidden="true">🗺</span> 切換地圖
+      </button>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="plan-layout" id="plan-layout">
+
+      <!-- Left: Days & Budget -->
+      <div id="trip-content">
+
+        <!-- Loading state -->
+        <div id="loading-state" class="flex col center gap-md" style="padding:4rem 0;text-align:center;">
+          <div class="spinner" style="width:3rem;height:3rem;border-width:4px;"></div>
+          <p style="color:var(--clr-text-sub);">AI 正在規劃你的行程，請稍候…</p>
+        </div>
+
+        <!-- Error state (hidden by default) -->
+        <div id="error-state" role="alert" style="display:none;" class="card">
+          <h3 style="color:var(--clr-danger);margin-bottom:var(--space-sm);">⚠️ 行程載入失敗</h3>
+          <p style="color:var(--clr-text-sub);margin-bottom:var(--space-md);" id="error-message">請稍後再試，或返回首頁重新輸入資訊。</p>
+          <a class="btn btn-primary" href="/">返回首頁</a>
+        </div>
+
+        <!-- Days list (filled by JS) -->
+        <div id="days-grid" class="days-grid" aria-label="每日行程" style="display:none;"></div>
+
+        <!-- Budget Summary (filled by JS) -->
+        <div id="budget-section" class="card" style="display:none;margin-top:var(--space-xl);">
+          <h3 style="margin-bottom:var(--space-md);">💰 預算摘要</h3>
+          <table class="budget-table" id="budget-table" aria-label="旅費預算明細">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th class="amount">估算費用（TWD）</th>
+              </tr>
+            </thead>
+            <tbody id="budget-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Weather Widget (filled by JS) -->
+        <div id="weather-section" class="card" style="display:none;margin-top:var(--space-xl);">
+          <h3 style="margin-bottom:var(--space-md);">⛅ 旅遊期間天氣</h3>
+          <div id="weather-widget" class="weather-widget">
+            <span class="weather-icon" id="weather-icon" aria-hidden="true">⛅</span>
+            <div class="weather-info">
+              <div class="weather-temp" id="weather-temp">—</div>
+              <div class="weather-desc" id="weather-desc">載入天氣資訊中…</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Map -->
+      <div id="map-panel" aria-label="旅遊地圖">
+        <div id="map-placeholder" class="flex col center gap-sm" style="color:var(--clr-text-muted);text-align:center;padding:2rem;">
+          <span style="font-size:3rem;">🗺️</span>
+          <p>行程載入後將顯示地圖</p>
+        </div>
+        <div id="map-container" style="display:none;width:100%;height:100%;"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========= FOOTER ========= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 FlowerTravelPlan &nbsp;|&nbsp; Powered by Gemini AI &amp; Supabase</p>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- html2pdf.js (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Scripts：plan.js 已 import supabase.js / maps.js / pdf.js，不需重複載入 -->
+  <script type="module" src="./js/plan.js"></script>
+</body>
+</html>
