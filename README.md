@@ -119,4 +119,5 @@ GitHub Pages 設定：Repository > Settings > Pages > Branch: main / Root
 
 | 版本 | 日期 | 更新亮點 |
 | :--- | :--- | :--- |
+| **V0.2.0.0** | 2026-04-21 | Ollama+Open WebUI+SearXNG — AI 智慧旅遊規劃 Ollama上網搜尋安裝完成，可供gemma4使用。|
 | **V0.1.0.0** | 2026-04-20 | index.html FlowerTravelPlan — AI 智慧旅遊規劃與plan.html 行程顯示頁面產生雛形，以及基礎功能。|
